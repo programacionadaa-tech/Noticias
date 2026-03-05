@@ -50,17 +50,17 @@ export class Tab2Page implements OnInit {
       });
     };
 
-  loadData( event: any ) {
-    this.newsService.getTopHeadlinesByCategory(this.selectedCategory, true)
-      .subscribe( articles => {
+loadData(event: any) {
+  this.newsService.getTopHeadlinesByCategory(this.selectedCategory, true)
+    .subscribe(articles => {
+      event.target.complete();  // ← reactiva el infinite scroll
 
-        if (articles.length === this.articles.length) {
-          this.infiniteScroll.disabled = true;
-          return;
-        }
+      if (articles.length === this.articles.length) {
+        event.target.disabled = true;
+        return;
+      }
 
-        this.articles = articles;
-        this.infiniteScroll.complete();
-      })
-  }
+      this.articles = articles;
+    });
+}
 }
